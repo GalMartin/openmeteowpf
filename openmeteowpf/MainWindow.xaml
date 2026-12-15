@@ -7,6 +7,18 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
 
+        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="100">
+            <WrapPanel VerticalAlignment="Top">
+                <ComboBox x:Name="nap" Height="20" Width="100" Margin="5"></ComboBox>
+                <ComboBox x:Name="ora" Height="20" Width="100" Margin="5"></ComboBox>
+                <Label x:Name="fok" Content="Hőmérséklet" VerticalAlignment="Center" FontSize="30"></Label>
+
+            </WrapPanel>
+        </GroupBox>
     </Grid>
 </Window>
