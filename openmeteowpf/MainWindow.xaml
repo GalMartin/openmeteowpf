@@ -6,17 +6,31 @@
         xmlns:local="clr-namespace:openmeteowpf"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="300"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="300"  VerticalAlignment="Top">
+        <TextBlock Grid.ColumnSpan="2" Text="Miskolc" FontSize="26" FontWeight="Bold" Margin="4,0,0,12"/>
+        <GroupBox Grid.Row="1" Header="Óránkénti előrejelzés" Grid.Column="0" Height="300"  VerticalAlignment="Top">
             <StackPanel Orientation="Vertical" VerticalAlignment="Top" Margin="5">
                 <ComboBox SelectionChanged="napChanged" x:Name="nap" Width="120" Height="25" Margin="10"/>
                 <ComboBox SelectionChanged="oraChanged" x:Name="ora" Width="120" Height="25" Margin="10"/>
                 <Label x:Name="fok" HorizontalAlignment="Center" FontSize="36" Content="°C"/>
                 <Label x:Name="csap" HorizontalAlignment="Center" FontSize="36" Content="0 mm"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="1" Grid.Column="1" Header="Napi összefoglaló" Height="300" VerticalAlignment="Top" Margin="12,0,0,0">
+            <StackPanel Margin="16" VerticalAlignment="Center">
+                <Label x:Name="datum" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+                <Label x:Name="minimum" FontSize="18"/>
+                <Label x:Name="maximum" FontSize="18"/>
+                <Label x:Name="atlag" FontSize="18"/>
+                <Label x:Name="osszeg" FontSize="18"/>
             </StackPanel>
         </GroupBox>
 

@@ -18,7 +18,7 @@ namespace openmeteowpf
     public partial class MainWindow : Window
     {
         Hetnapos hetnapos = null;
-        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,rain&timezone=auto";
+        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,precipitation&timezone=auto";
 
         public MainWindow()
         {
@@ -57,6 +57,14 @@ namespace openmeteowpf
                 int index = ora.SelectedIndex + (nap.SelectedIndex * 24);
                 fok.Content = hetnapos.hourly.temperature_2m[index] + " °C";
                 csap.Content = hetnapos.hourly.precipitation[index] + " mm";
+
+                var napiFokok = hetnapos.hourly.temperature_2m.Skip(nap.SelectedIndex * 24).Take(24).ToList();
+                datum.Content = nap.SelectedItem;
+                minimum.Content = $"Minimum: {napiFokok.Min():0.#} °C";
+                maximum.Content = $"Maximum: {napiFokok.Max():0.#} °C";
+                atlag.Content = $"Átlaghőmérséklet: {napiFokok.Average():0.#} °C";
+                double napiCsapadek = hetnapos.hourly.precipitation.Skip(nap.SelectedIndex * 24).Take(24).Sum();
+                osszeg.Content = $"Napi csapadék: {napiCsapadek:0.#} mm";
             }
         }
 
