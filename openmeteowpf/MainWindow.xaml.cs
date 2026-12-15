@@ -1,4 +1,8 @@
-﻿using System.Text;
+﻿using openmeteowpf.Model;
+using openmeteowpf.Services;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,22 +15,59 @@ using System.Windows.Shapes;
 
 namespace openmeteowpf
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        HttpClient client = new HttpClient();
-        String hetnapos_url = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m";
+        Hetnapos hetnapos = null;
+        string hetnaposurl = "https://api.open-meteo.com/v1/forecast?latitude=48.1033&longitude=20.7781&hourly=temperature_2m,rain&timezone=auto";
+
         public MainWindow()
         {
             InitializeComponent();
             LoadOpenMeteo();
         }
+
         private async void LoadOpenMeteo()
         {
-            var date = await client.GetFromJsonAsync<Hetnapos>(hetnapos_url);
-            MessageBox.Show("Hajnali hő: "+data.hourly.temperature_2m[0]);
+            hetnapos = await HetnaposService.GetHetnapos(hetnaposurl);
+
+            if (hetnapos != null)
+            {
+                List<string> napok = new List<string>();
+                List<string> orak = new List<string>();
+
+                foreach (var d in hetnapos.hourly.time)
+                {
+                    napok.Add(d.Split("T")[0]);
+                    orak.Add(d.Split("T")[1]);
+                }
+
+                nap.ItemsSource = napok.Distinct().ToList();
+                ora.ItemsSource = orak.Distinct().ToList();
+
+                nap.SelectedIndex = 0;
+                ora.SelectedIndex = 0;
+                GetHo();
+            }
+        }
+
+        private void GetHo()
+        {
+            if (hetnapos != null && nap.SelectedIndex >= 0 && ora.SelectedIndex >= 0)
+            {
+                int index = ora.SelectedIndex + (nap.SelectedIndex * 24);
+                fok.Content = hetnapos.hourly.temperature_2m[index] + " °C";
+                csap.Content = hetnapos.hourly.precipitation[index] + " mm";
+            }
+        }
+
+        private void napChanged(object sender, SelectionChangedEventArgs e)
+        {
+            GetHo();
+        }
+
+        private void oraChanged(object sender, SelectionChangedEventArgs e)
+        {
+            GetHo();
         }
     }
 }

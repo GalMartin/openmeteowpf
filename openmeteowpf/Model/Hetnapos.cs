@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace openmeteowpf
+namespace openmeteowpf.Model
 {
     public class Hetnapos
     {
@@ -12,15 +12,12 @@ namespace openmeteowpf
         {
             this.hourly = hourly;
         }
-
     }
 
     public class Hourly
     {
-        public List<String> hours { get; set; }
-        public List<String> tempreture_2m
-        {
-            get; set;
-        }
+        public List<string> time { get; set; }
+        public List<double> temperature_2m { get; set; }
+        public List<double> precipitation { get; set; }
     }
 }

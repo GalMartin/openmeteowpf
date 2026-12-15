@@ -8,17 +8,18 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250"></ColumnDefinition>
-            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-
-        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="100">
-            <WrapPanel VerticalAlignment="Top">
-                <ComboBox x:Name="nap" Height="20" Width="100" Margin="5"></ComboBox>
-                <ComboBox x:Name="ora" Height="20" Width="100" Margin="5"></ComboBox>
-                <Label x:Name="fok" Content="Hőmérséklet" VerticalAlignment="Center" FontSize="30"></Label>
-
-            </WrapPanel>
+        <GroupBox Header="Hőmérséklet lekérése" Grid.Column="0" Height="300"  VerticalAlignment="Top">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Top" Margin="5">
+                <ComboBox SelectionChanged="napChanged" x:Name="nap" Width="120" Height="25" Margin="10"/>
+                <ComboBox SelectionChanged="oraChanged" x:Name="ora" Width="120" Height="25" Margin="10"/>
+                <Label x:Name="fok" HorizontalAlignment="Center" FontSize="36" Content="°C"/>
+                <Label x:Name="csap" HorizontalAlignment="Center" FontSize="36" Content="0 mm"/>
+            </StackPanel>
         </GroupBox>
+
+
     </Grid>
 </Window>
