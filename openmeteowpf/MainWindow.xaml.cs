@@ -26,7 +26,7 @@ namespace openmeteowpf
         private async void LoadOpenMeteo()
         {
             var date = await client.GetFromJsonAsync<Hetnapos>(hetnapos_url);
-            MessageBox.Show(data.hourly.temperature_2m[0]);
+            MessageBox.Show("Hajnali hő: "+data.hourly.temperature_2m[0]);
         }
     }
 }
